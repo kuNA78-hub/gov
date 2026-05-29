@@ -1,0 +1,7 @@
+{
+  "blockchainNetwork": "Hyperledger Fabric Vishvasya Production Cluster",
+  "rpcEndpoint": "PLACEHOLDER_SECURE_NIC_ENDPOINT",
+  "chainId": 10001,
+  "contractAddress": "PLACEHOLDER_DEPLOYED_CONTRACT_ADDRESS",
+  "gatewayChannel": "relief-channel-prod"
+}

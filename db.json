@@ -1,0 +1,376 @@
+{
+  "citizens": {
+    "1": {
+      "id": "CIT-9034",
+      "name": "RAMESH KUMAR",
+      "district": "DIST-03 (WAYANAD)",
+      "vouchers": [
+        {
+          "id": "v-food",
+          "name": "FOOD SUBSIDY",
+          "balance": 10000,
+          "allowedMccs": [
+            "5411",
+            "5462"
+          ],
+          "icon": "🍲"
+        },
+        {
+          "id": "v-medical",
+          "name": "MEDICAL DISASTER AID",
+          "balance": 8006,
+          "allowedMccs": [
+            "5912",
+            "8099"
+          ],
+          "icon": "💊"
+        }
+      ],
+      "transactions": [
+        {
+          "id": "tx-79544",
+          "type": "MINT",
+          "program": "MEDICAL DISASTER AID",
+          "amount": 5006,
+          "status": "SUCCESS",
+          "timestamp": "2026-05-28 14:04"
+        },
+        {
+          "id": "tx-69660",
+          "type": "MINT",
+          "program": "FOOD SUBSIDY",
+          "amount": 5000,
+          "status": "SUCCESS",
+          "timestamp": "2026-05-28 13:51"
+        },
+        {
+          "id": "tx-init-1",
+          "type": "MINT",
+          "program": "FOOD SUBSIDY",
+          "amount": 5000,
+          "status": "SUCCESS",
+          "timestamp": "2026-05-28 10:15"
+        },
+        {
+          "id": "tx-init-2",
+          "type": "MINT",
+          "program": "MEDICAL DISASTER AID",
+          "amount": 3000,
+          "status": "SUCCESS",
+          "timestamp": "2026-05-28 10:15"
+        }
+      ]
+    },
+    "2": {
+      "id": "CIT-7721",
+      "name": "SUNITA DEVI",
+      "district": "DIST-05 (IDUKKI)",
+      "vouchers": [
+        {
+          "id": "v-food-s",
+          "name": "FOOD SUBSIDY",
+          "balance": 4000,
+          "allowedMccs": [
+            "5411",
+            "5462"
+          ],
+          "icon": "🍲"
+        },
+        {
+          "id": "v-agri-s",
+          "name": "KHARIF INPUT AID",
+          "balance": 8000,
+          "allowedMccs": [
+            "5191",
+            "5261"
+          ],
+          "icon": "🌾"
+        }
+      ],
+      "transactions": [
+        {
+          "id": "tx-init-3",
+          "type": "MINT",
+          "program": "FOOD SUBSIDY",
+          "amount": 4000,
+          "status": "SUCCESS",
+          "timestamp": "2026-05-28 10:20"
+        },
+        {
+          "id": "tx-init-4",
+          "type": "MINT",
+          "program": "KHARIF INPUT AID",
+          "amount": 8000,
+          "status": "SUCCESS",
+          "timestamp": "2026-05-28 10:20"
+        }
+      ]
+    }
+  },
+  "merchants": {
+    "balaji.grocery@sbi": {
+      "name": "Balaji Kirana Store",
+      "mcc": "5411",
+      "category": "Grocery/Food",
+      "bank": "State Bank of India",
+      "balance": 10000
+    },
+    "arogya.meds@hdfc": {
+      "name": "Arogya Pharmacy",
+      "mcc": "5912",
+      "category": "Pharmacy/Medical",
+      "bank": "HDFC Bank",
+      "balance": 10000
+    },
+    "sharma.electronics@icici": {
+      "name": "Sharma Electronics",
+      "mcc": "5732",
+      "category": "Consumer Tech",
+      "bank": "ICICI Bank",
+      "balance": 10000
+    },
+    "liquor.palace@pnb": {
+      "name": "Local Liquor Palace",
+      "mcc": "5921",
+      "category": "Alcohol (Restricted)",
+      "bank": "Punjab National Bank",
+      "balance": 10000
+    }
+  },
+  "bankAccounts": {
+    "govEscrow": {
+      "name": "GOVERNMENT ESCROW TREASURY",
+      "bank": "Reserve Bank of India",
+      "accNo": "RBI-ESCROW-8921",
+      "balance": 100000
+    },
+    "merchantSbi": {
+      "name": "BALAJI KIRANA STORE ACC",
+      "bank": "State Bank of India",
+      "accNo": "SBI-9021-002",
+      "balance": 10000
+    },
+    "merchantHdfc": {
+      "name": "AROGYA PHARMACY ACC",
+      "bank": "HDFC Bank",
+      "accNo": "HDFC-8812-094",
+      "balance": 10000
+    },
+    "merchantIcici": {
+      "name": "SHARMA ELECTRONICS ACC",
+      "bank": "ICICI Bank",
+      "accNo": "ICICI-3341-229",
+      "balance": 10000
+    },
+    "merchantPnb": {
+      "name": "LOCAL LIQUOR PALACE ACC",
+      "bank": "Punjab National Bank",
+      "accNo": "PNB-1102-441",
+      "balance": 10000
+    }
+  },
+  "mccRules": {
+    "FOOD": [
+      "5411",
+      "5462"
+    ],
+    "MEDICAL": [
+      "5912",
+      "8099"
+    ],
+    "AGRI": [
+      "5191",
+      "5261"
+    ]
+  },
+  "auditTrail": [
+    {
+      "timestamp": "2026-05-28 14:04",
+      "type": "MINT",
+      "citizen": "RAMESH KUMAR",
+      "amount": 5006,
+      "merchant": "N/A",
+      "status": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-05-28 13:51",
+      "type": "MINT",
+      "citizen": "RAMESH KUMAR",
+      "amount": 5000,
+      "merchant": "N/A",
+      "status": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-05-28 10:15",
+      "type": "MINT",
+      "citizen": "RAMESH KUMAR",
+      "amount": 5000,
+      "merchant": "N/A",
+      "status": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-05-28 10:15",
+      "type": "MINT",
+      "citizen": "RAMESH KUMAR",
+      "amount": 3000,
+      "merchant": "N/A",
+      "status": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-05-28 10:20",
+      "type": "MINT",
+      "citizen": "SUNITA DEVI",
+      "amount": 4000,
+      "merchant": "N/A",
+      "status": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-05-28 10:20",
+      "type": "MINT",
+      "citizen": "SUNITA DEVI",
+      "amount": 8000,
+      "merchant": "N/A",
+      "status": "SUCCESS"
+    }
+  ],
+  "settlements": [
+    {
+      "timestamp": "2026-05-28 10:30",
+      "amount": 0,
+      "citizen": "SYSTEM INITIALIZE",
+      "reference": "NPCI-INIT-0000"
+    }
+  ],
+  "blockchain": [
+    {
+      "height": 0,
+      "timestamp": "2026-05-28 09:00",
+      "hash": "00000b218fca88921a998ceee1893c0048abcdfefec8821a9009aa22384ba219",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "type": "GENESIS",
+      "transactions": [
+        "Genesis Escrow Funded: ₹100,000 (1 Lakh Relief Fund Pool)"
+      ]
+    },
+    {
+      "height": 1,
+      "timestamp": "2026-05-28 10:15",
+      "hash": "0000d819fac82bb77619a8bc432efde789abc012ffeb89cde992019aacbe192b",
+      "prevHash": "00000b218fca88921a998ceee1893c0048abcdfefec8821a9009aa22384ba219",
+      "type": "MINT_TOKEN",
+      "transactions": [
+        "Mint Food Subsidy (₹5,000) & Medical Disaster Aid (₹3,000) for Citizen RAMESH KUMAR [ID: CIT-9034]"
+      ]
+    },
+    {
+      "height": 2,
+      "timestamp": "2026-05-28 10:20",
+      "hash": "0000627dff1a2bde778c8a192bb3eff5271a0cfeb92bce81fa882a17cbde8a88",
+      "prevHash": "0000d819fac82bb77619a8bc432efde789abc012ffeb89cde992019aacbe192b",
+      "type": "MINT_TOKEN",
+      "transactions": [
+        "Mint Food Subsidy (₹4,000) & Kharif Input Aid (₹8,000) for Citizen SUNITA DEVI [ID: CIT-7721]"
+      ]
+    },
+    {
+      "height": 3,
+      "timestamp": "2026-05-28 10:30",
+      "hash": "0000882efaccd22d8ebf9021fa4b7b77ab27f8baef832da20ccba7fcfde8251e",
+      "prevHash": "0000627dff1a2bde778c8a192bb3eff5271a0cfeb92bce81fa882a17cbde8a88",
+      "type": "POLICY_LOCK",
+      "transactions": [
+        "Bind Smart Contract restrictions for Grocery MCC (5411, 5462), Pharmacy MCC (5912, 8099), Agriculture MCC (5191, 5261)"
+      ]
+    },
+    {
+      "height": 4,
+      "timestamp": "2026-05-28 13:51",
+      "hash": "0000bc5650001262e415f993448c9fd20130f0f684201f0ac01bf7527659ff2c",
+      "prevHash": "0000882efaccd22d8ebf9021fa4b7b77ab27f8baef832da20ccba7fcfde8251e",
+      "type": "MINT_VOUCHER",
+      "transactions": [
+        "MINT: ₹5000 of FOOD SUBSIDY vouchers",
+        "LOCK: Smart contract lock with allowed MCC codes [5411, 5462]",
+        "ISSUED TO: Citizen RAMESH KUMAR (ID: CIT-9034)"
+      ]
+    },
+    {
+      "height": 5,
+      "timestamp": "2026-05-28 14:04",
+      "hash": "0000cfdfb58a15080309bca733650078829781fd136715dc0a3604b77318abe2",
+      "prevHash": "0000bc5650001262e415f993448c9fd20130f0f684201f0ac01bf7527659ff2c",
+      "type": "MINT_VOUCHER",
+      "transactions": [
+        "MINT: ₹5006 of MEDICAL DISASTER AID vouchers",
+        "LOCK: Smart contract lock with allowed MCC codes [5912, 8099]",
+        "ISSUED TO: Citizen RAMESH KUMAR (ID: CIT-9034)"
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "type": "system",
+      "text": "Hybrid Interoperability Bridge Active. Awaiting Scan requests."
+    },
+    {
+      "timestamp": "7:21:06 pm",
+      "type": "system",
+      "text": "[7:21:06 pm] [WEBHOOK NOTIFICATION] Incoming transaction callback from NPCI gateway!"
+    },
+    {
+      "timestamp": "7:21:06 pm",
+      "type": "info",
+      "text": "[7:21:06 pm] [WEBHOOK NOTIFICATION] Merchant: GOVT_RELIEF_SANDBOX_01 // Timestamp: 1779976266808"
+    },
+    {
+      "timestamp": "7:21:06 pm",
+      "type": "info",
+      "text": "[7:21:06 pm] [WEBHOOK NOTIFICATION] Signature Header: ea775a1183da64f744996d3af6b33a32c631bcaa144f30b3e68d483a842a4a84"
+    },
+    {
+      "timestamp": "7:21:06 pm",
+      "type": "info",
+      "text": "[7:21:06 pm] [WEBHOOK NOTIFICATION] Payload: {\"amount\":499,\"citizenName\":\"RAMESH KUMAR\",\"status\":\"SETTLED\",\"timestamp\":\"2026-05-28T13:51:06.802Z\"}"
+    },
+    {
+      "timestamp": "7:21:06 pm",
+      "type": "info",
+      "text": "[7:21:06 pm] [WEBHOOK NOTIFICATION] Verification calculated signature..."
+    },
+    {
+      "timestamp": "7:21:06 pm",
+      "type": "system",
+      "text": "[7:21:06 pm] [WEBHOOK NOTIFICATION] Signature matches hmacSecretKey. Webhook verified as SECURE & AUTHENTICATED."
+    },
+    {
+      "timestamp": "7:21:58 pm",
+      "type": "system",
+      "text": "[7:21:58 pm] ADMIN SOVEREIGN MINT: Issued \"FOOD SUBSIDY\" (₹5000) to citizen [CIT-9034]"
+    },
+    {
+      "timestamp": "7:21:58 pm",
+      "type": "info",
+      "text": "[7:21:58 pm] [LEDGER TRANSACTION] Locking metadata. Restricted MCC codes: 5411, 5462"
+    },
+    {
+      "timestamp": "7:21:58 pm",
+      "type": "system",
+      "text": "[7:21:58 pm] [SYSTEM] Minting confirmed on Block #4."
+    },
+    {
+      "timestamp": "7:34:37 pm",
+      "type": "system",
+      "text": "[7:34:37 pm] ADMIN SOVEREIGN MINT: Issued \"MEDICAL DISASTER AID\" (₹5006) to citizen [CIT-9034]"
+    },
+    {
+      "timestamp": "7:34:37 pm",
+      "type": "info",
+      "text": "[7:34:37 pm] [LEDGER TRANSACTION] Locking metadata. Restricted MCC codes: 5912, 8099"
+    },
+    {
+      "timestamp": "7:34:37 pm",
+      "type": "system",
+      "text": "[7:34:37 pm] [SYSTEM] Minting confirmed on Block #5."
+    }
+  ]
+}

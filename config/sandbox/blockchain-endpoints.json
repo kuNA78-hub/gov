@@ -1,0 +1,7 @@
+{
+  "blockchainNetwork": "Hyperledger Besu / NBF Vishvasya Testnet",
+  "rpcEndpoint": "https://sandbox.blockchain.govt.in:8545/v1/rpc",
+  "chainId": 10023,
+  "contractAddress": "0x8921a998ceee1893c0048abcdfefec8821a9009a",
+  "gatewayChannel": "relief-distribution-channel"
+}

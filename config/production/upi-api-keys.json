@@ -1,0 +1,9 @@
+{
+  "apiEnvironment": "PRODUCTION",
+  "gatewayUrl": "https://api.upi.npci.org.in/v3/",
+  "jwtSecretKey": "PRODUCTION_SECURE_JWT_SECRET_FROM_KMS",
+  "hmacSecretKey": "PRODUCTION_SECURE_HMAC_SECRET_FROM_KMS",
+  "merchantId": "GOVT_RELIEF_PRODUCTION_TPAP_01",
+  "escrowVpa": "govt_escrow_relief@rbi",
+  "webhookVerificationToken": "PRODUCTION_SECURE_WEBHOOK_VERIFY_TOKEN"
+}

@@ -1,0 +1,703 @@
+/* Import Inter Font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Outfit:wght@800;900&display=swap');
+
+:root {
+  --swiss-white: #ffffff;
+  --swiss-black: #000000;
+  --swiss-muted-gray: #f2f2f2;
+  --swiss-red: #ff3000;
+  --swiss-border-width: 3px;
+}
+
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--swiss-white);
+  color: var(--swiss-black);
+  overflow-x: hidden;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* CSS Patterns and Textures for Depth */
+.swiss-noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.015;
+}
+
+.swiss-grid-pattern {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+.swiss-dots {
+  background-size: 16px 16px;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.06) 1.5px, transparent 1.5px);
+}
+
+.swiss-diagonal {
+  background-size: 12px 12px;
+  background-image: repeating-linear-gradient(
+    45deg, 
+    rgba(0, 0, 0, 0.03) 0px, 
+    rgba(0, 0, 0, 0.03) 1px, 
+    transparent 1px, 
+    transparent 12px
+  );
+}
+
+/* Swiss Red Accents and Fill */
+.bg-swiss-red {
+  background-color: var(--swiss-red) !important;
+}
+
+.text-swiss-red {
+  color: var(--swiss-red) !important;
+}
+
+.border-swiss-red {
+  border-color: var(--swiss-red) !important;
+}
+
+/* Dashboard Sidebar Layout Grid */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-container {
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+}
+
+.sidebar-nav {
+  background-color: var(--swiss-white);
+  border-bottom: var(--swiss-border-width) solid var(--swiss-black);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .sidebar-nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-bottom: none;
+    border-right: var(--swiss-border-width) solid var(--swiss-black);
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+}
+
+/* Sidebar Navigation Items */
+.sidebar-link {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--swiss-black);
+  padding: 1.1rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.sidebar-link:hover {
+  background-color: var(--swiss-red);
+  color: var(--swiss-white);
+}
+
+.sidebar-link.active {
+  background-color: var(--swiss-black);
+  color: var(--swiss-white);
+}
+
+.sidebar-link.active .link-number {
+  color: var(--swiss-red);
+}
+
+.link-number {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  color: var(--swiss-red);
+  margin-right: 0.5rem;
+}
+
+.sidebar-link.active .link-number {
+  color: var(--swiss-red);
+}
+
+/* Multi-Panel View Toggling */
+.dashboard-view {
+  display: none;
+}
+
+.dashboard-view.active {
+  display: block;
+}
+
+/* Grid & Border Layout Primitives */
+.swiss-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-left: var(--swiss-border-width) solid var(--swiss-black);
+  border-right: var(--swiss-border-width) solid var(--swiss-black);
+}
+
+@media (min-width: 768px) {
+  .swiss-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .swiss-grid-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .swiss-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .swiss-grid-asym-1 {
+    grid-template-columns: 2fr 1fr;
+  }
+  .swiss-grid-asym-2 {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.border-b-swiss {
+  border-bottom: var(--swiss-border-width) solid var(--swiss-black);
+}
+
+.border-r-swiss {
+  @media (min-width: 768px) {
+    border-right: var(--swiss-border-width) solid var(--swiss-black);
+  }
+}
+
+.border-l-swiss {
+  @media (min-width: 768px) {
+    border-left: var(--swiss-border-width) solid var(--swiss-black);
+  }
+}
+
+.border-all-swiss {
+  border: var(--swiss-border-width) solid var(--swiss-black);
+}
+
+/* Padding & Spacing */
+.swiss-p-1 { padding: 1rem; }
+.swiss-p-2 { padding: 2rem; }
+.swiss-p-3 { padding: 3rem; }
+.swiss-p-4 { padding: 4rem; }
+.swiss-p-6 { padding: 6rem; }
+
+/* Typography system */
+.swiss-title-giant {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .swiss-title-giant {
+    font-size: 5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .swiss-title-giant {
+    font-size: 6.5rem;
+  }
+}
+
+.swiss-header-large {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .swiss-header-large {
+    font-size: 3rem;
+  }
+}
+
+.swiss-header-medium {
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.swiss-label-small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.swiss-meta-label {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.ragged-right {
+  text-align: left;
+}
+
+/* Sections and Containers */
+.swiss-section-number {
+  color: var(--swiss-red);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Rectangular strictly styled Buttons */
+.swiss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--swiss-border-width) solid var(--swiss-black);
+  background-color: var(--swiss-black);
+  color: var(--swiss-white);
+  padding: 0.9rem 1.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
+  text-decoration: none;
+}
+
+.swiss-btn:hover {
+  background-color: var(--swiss-red);
+  border-color: var(--swiss-red);
+  color: var(--swiss-white);
+}
+
+.swiss-btn-outline {
+  background-color: transparent;
+  color: var(--swiss-black);
+}
+
+.swiss-btn-outline:hover {
+  background-color: var(--swiss-black);
+  border-color: var(--swiss-black);
+  color: var(--swiss-white);
+}
+
+.swiss-btn-red {
+  background-color: var(--swiss-red);
+  border-color: var(--swiss-red);
+  color: var(--swiss-white);
+}
+
+.swiss-btn-red:hover {
+  background-color: var(--swiss-black);
+  border-color: var(--swiss-black);
+  color: var(--swiss-white);
+}
+
+/* Inputs and Forms */
+.swiss-input {
+  width: 100%;
+  border: var(--swiss-border-width) solid var(--swiss-black);
+  border-radius: 0;
+  padding: 0.8rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--swiss-white);
+  color: var(--swiss-black);
+}
+
+.swiss-input:focus {
+  outline: none;
+  border-color: var(--swiss-red);
+}
+
+.swiss-select {
+  width: 100%;
+  border: var(--swiss-border-width) solid var(--swiss-black);
+  border-radius: 0;
+  padding: 0.8rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background-color: var(--swiss-white);
+  color: var(--swiss-black);
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.swiss-select:focus {
+  outline: none;
+  border-color: var(--swiss-red);
+}
+
+/* Mobile Phone Frame Simulator for Citizen App */
+.phone-simulator-frame {
+  border: 4px solid var(--swiss-black);
+  border-radius: 0;
+  background-color: var(--swiss-white);
+  width: 100%;
+  max-width: 380px;
+  height: 640px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.phone-screen-header {
+  background-color: var(--swiss-black);
+  color: var(--swiss-white);
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.phone-screen-content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-screen-footer {
+  border-top: var(--swiss-border-width) solid var(--swiss-black);
+  height: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.phone-nav-btn {
+  background: none;
+  border: none;
+  color: var(--swiss-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.phone-nav-btn.active {
+  background-color: var(--swiss-black);
+  color: var(--swiss-white);
+}
+
+/* QR Scanner simulation overlay */
+.qr-scanner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: var(--swiss-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  z-index: 100;
+}
+
+.qr-scanner-window {
+  width: 200px;
+  height: 200px;
+  border: 4px solid var(--swiss-red);
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.qr-scanner-laser {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background-color: var(--swiss-red);
+  box-shadow: 0 0 10px var(--swiss-red);
+  animation: scanLaser 2s infinite linear;
+}
+
+@keyframes scanLaser {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* Interactive SVG flow diagram */
+.arch-diagram-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--swiss-muted-gray);
+  border: var(--swiss-border-width) solid var(--swiss-black);
+}
+
+.arch-svg {
+  min-width: 900px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Console logs & block list styles */
+.console-log-box {
+  background-color: var(--swiss-black);
+  color: #00ff66;
+  font-family: monospace;
+  font-size: 0.8rem;
+  padding: 1rem;
+  height: 200px;
+  overflow-y: auto;
+  border: var(--swiss-border-width) solid var(--swiss-black);
+}
+
+.console-log-entry {
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.console-log-entry.error {
+  color: var(--swiss-red);
+}
+
+.console-log-entry.system {
+  color: #38bdf8;
+}
+
+.block-explorer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.block-card {
+  border: var(--swiss-border-width) solid var(--swiss-black);
+  background-color: var(--swiss-white);
+  padding: 1rem;
+  position: relative;
+}
+
+.block-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  background-color: var(--swiss-red);
+}
+
+.block-card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--swiss-black);
+  padding-bottom: 0.3rem;
+}
+
+/* Custom interactive steps in the scanner transaction flow */
+.flow-step-indicator {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  border: 1px solid var(--swiss-black);
+  padding: 0.5rem;
+}
+
+.flow-step-circle {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--swiss-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: 0.8rem;
+}
+
+.flow-step-indicator.active {
+  background-color: var(--swiss-black);
+  color: var(--swiss-white);
+}
+
+.flow-step-indicator.active .flow-step-circle {
+  border-color: var(--swiss-white);
+  background-color: var(--swiss-red);
+  color: var(--swiss-white);
+}
+
+.flow-step-indicator.success {
+  background-color: #e6fcf5;
+  border-color: #0ca678;
+  color: #0ca678;
+}
+
+.flow-step-indicator.success .flow-step-circle {
+  border-color: #0ca678;
+  background-color: #0ca678;
+  color: var(--swiss-white);
+}
+
+.flow-step-indicator.failure {
+  background-color: #fff5f5;
+  border-color: var(--swiss-red);
+  color: var(--swiss-red);
+}
+
+.flow-step-indicator.failure .flow-step-circle {
+  border-color: var(--swiss-red);
+  background-color: var(--swiss-red);
+  color: var(--swiss-white);
+}
+
+/* Card details list */
+.detail-item {
+  border-bottom: 1px solid var(--swiss-black);
+  padding: 0.75rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+/* Custom visual table styles */
+.swiss-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.swiss-table th, .swiss-table td {
+  border: 2px solid var(--swiss-black);
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.swiss-table th {
+  background-color: var(--swiss-muted-gray);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.swiss-table tr:hover td {
+  background-color: rgba(255, 48, 0, 0.04);
+}
+
+/* Slider and Metrics Controls */
+.swiss-slider-container {
+  margin: 1.5rem 0;
+}
+
+.swiss-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: var(--swiss-muted-gray);
+  border: 2px solid var(--swiss-black);
+  outline: none;
+}
+
+.swiss-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--swiss-red);
+  border: 2px solid var(--swiss-black);
+  cursor: pointer;
+}
+
+.swiss-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--swiss-red);
+  border: 2px solid var(--swiss-black);
+  cursor: pointer;
+}
+
+/* Interactive card hover lift effect */
+.swiss-card-hover {
+  transition: transform 0.15s ease-out, background-color 0.15s ease-out;
+}
+
+.swiss-card-hover:hover {
+  transform: translateY(-2px);
+  background-color: var(--swiss-muted-gray);
+}
+
+.rotate-plus-icon {
+  transition: transform 0.2s ease-out;
+}
+
+.swiss-card-hover:hover .rotate-plus-icon {
+  transform: rotate(90deg);
+}
+
+.swiss-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: var(--swiss-black);
+  color: var(--swiss-white);
+  border-radius: 0;
+}
+
+.swiss-badge-red {
+  background-color: var(--swiss-red);
+}

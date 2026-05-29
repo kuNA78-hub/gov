@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Government Emergency Relief Fund Solution. Token-In, UPI-Out Hybrid Architecture. A high-fidelity sandbox simulating Web3 programmability over Web2 UPI rails.">
+  <title>TOKEN-IN, UPI-OUT // HYBRID EMERGENCY RELIEF PLATFORM</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Noise Overlay for Tactile Texture -->
+  <div class="swiss-noise-overlay">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#noise)"/>
+    </svg>
+  </div>
+
+  <div class="dashboard-container" style="display: flex; flex-direction: column; min-height: 100vh; grid-template-columns: none;">
+    
+    <!-- Top Navigation Bar -->
+    <nav style="display: flex; justify-content: space-between; align-items: center; border-bottom: var(--swiss-border-width) solid var(--swiss-black); padding: 1rem 2rem; background-color: var(--swiss-white); position: sticky; top: 0; z-index: 1000;">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span class="swiss-label-small text-swiss-red" style="font-size: 0.65rem;">NPCI INTEROP</span>
+        <h1 class="swiss-header-large" style="font-size: 1.6rem; line-height: 1.0; margin: 0; font-family:'Outfit', sans-serif;">TOKEN-IN // UPI-OUT</h1>
+      </div>
+      
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <button id="nav-home-btn" onclick="showLandingPage()" style="border: none; padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 900; background: none; cursor: pointer; text-transform: uppercase; border-bottom: var(--swiss-border-width) solid var(--swiss-black);">
+          HOME
+        </button>
+        <button class="swiss-btn" id="nav-login-btn" onclick="openLoginGateway()" style="padding: 0.4rem 1.2rem; font-size: 0.75rem; border-width: 2px;">
+          LOGIN
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main style="flex-grow: 1; padding: 0; min-height: auto; overflow-y: auto;">
+      
+      <!-- VIEW: LANDING HOME PAGE -->
+      <div id="view-landing" class="dashboard-view active" style="min-height: 80vh;">
+        <header class="border-b-swiss swiss-p-3 swiss-grid-pattern">
+          <span class="swiss-label-small text-swiss-red">GOVERNMENT EMERGENCY RELIEF SYSTEM</span>
+          <h1 class="swiss-title-giant" style="font-size: 4rem; line-height: 0.95;">LEAKAGE-FREE<br>DISBURSEMENT</h1>
+        </header>
+
+        <div class="swiss-grid swiss-grid-2 border-b-swiss">
+          <div class="swiss-p-2 border-r-swiss swiss-dots" style="background-color: var(--swiss-muted-gray);">
+            <h2 class="swiss-header-medium text-swiss-red" style="margin-bottom: 1rem;">THE MISSION</h2>
+            <p class="ragged-right" style="font-size: 1.1rem; line-height: 1.6; font-weight: 500;">
+              This platform implements a <strong>"Token-In, UPI-Out"</strong> architecture. Public relief funds are locked inside programmable smart contracts on a permissioned ledger (Web3 backend), while beneficiaries spend them via standard, everyday UPI QR codes (Web2 frontend). 
+              <br><br>
+              By extracting the Merchant Category Code (MCC) in real-time during a QR scan, the system blocks misuse at the point of sale. Because it plugs into existing banking rails, it requires zero technology adjustments for local retailers.
+            </p>
+          </div>
+
+          <div class="swiss-p-2 swiss-diagonal" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <h2 class="swiss-header-medium" style="margin-bottom: 1rem;">ACCESS INTEROPERABLE SANDBOX</h2>
+            <button class="swiss-btn swiss-btn-red" style="font-size: 1.1rem; padding: 1rem 2.5rem; margin-top: 1rem;" onclick="openLoginGateway()">
+              ACCESS SYSTEM LOGIN →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-simulator" class="dashboard-view">
+
+        <!-- ACTIVE DASHBOARD VIEW (Shown after login) -->
+        <div id="simulator-active-dashboard" style="display: none;">
+          <!-- Session Header Bar -->
+          <div style="background-color: var(--swiss-black); color: var(--swiss-white); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: var(--swiss-border-width) solid var(--swiss-black);">
+            <div>
+              <span class="swiss-label-small text-swiss-red" style="font-size: 0.65rem; letter-spacing: 0.1em; font-family: monospace;">SESSION AUTHENTICATED // SECURE INTEROP BRIDGE</span>
+              <h3 style="font-size: 1.2rem; font-weight: 900; text-transform: uppercase; margin-top: 0.1rem;" id="active-session-title">ROLE: GOVERNMENT PORTAL</h3>
+            </div>
+            <button class="swiss-btn" style="border: 2px solid white; background: transparent; color: white; padding: 0.4rem 1rem; font-size: 0.7rem;" onclick="logoutSession()">
+              ← SWITCH ROLE / LOGOUT
+            </button>
+          </div>
+
+          <!-- GOVERNMENT VIEW CONTAINER -->
+          <div id="dashboard-gov-container" style="display: none;" class="swiss-grid swiss-grid-2">
+            <!-- PANEL 1: GOVERNMENT PORTAL -->
+            <div class="swiss-p-2 border-r-swiss" style="min-height: 520px; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--swiss-black); padding-bottom: 0.3rem; margin-bottom: 1rem;">
+                  <span class="swiss-label-small">PANEL 01 // GOVERNMENT PORTAL</span>
+                  <span class="swiss-meta-label">ADMIN CONTROLS</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                  <div style="border: 2px solid var(--swiss-black); padding: 0.6rem; background-color: var(--swiss-muted-gray);">
+                    <span class="swiss-meta-label" style="font-size:0.6rem;">GOV ESCROW FIAT BALANCE</span>
+                    <div style="font-size: 1.4rem; font-weight: 900; color: var(--swiss-red);" id="gov-escrow-cash">₹100,000</div>
+                  </div>
+                  <div style="border: 2px solid var(--swiss-black); padding: 0.6rem; background-color: var(--swiss-white);">
+                    <span class="swiss-meta-label" style="font-size:0.6rem;">TOTAL CIRCULATING TOKEN SUPPLY</span>
+                    <div style="font-size: 1.4rem; font-weight: 900;" id="token-circulating-supply">₹20,000</div>
+                  </div>
+                </div>
+
+                <div style="border: 1px solid var(--swiss-black); padding: 1rem; margin-bottom: 1.5rem; background-color: var(--swiss-white);">
+                  <span class="swiss-label-small" style="font-size: 0.65rem; display: block; margin-bottom: 0.5rem; color: var(--swiss-red);">MINT &amp; ALLOCATE TOKENS</span>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <select class="swiss-select" id="mint-target-citizen" style="padding: 0.4rem; font-size: 0.75rem;">
+                      <option value="1">RAMESH KUMAR (ID: CIT-9034)</option>
+                      <option value="2">SUNITA DEVI (ID: CIT-7721)</option>
+                    </select>
+                    <select class="swiss-select" id="mint-voucher-type" style="padding: 0.4rem; font-size: 0.75rem;">
+                      <option value="FOOD SUBSIDY">FOOD SUBSIDY</option>
+                      <option value="MEDICAL DISASTER AID">MEDICAL AID</option>
+                      <option value="KHARIF INPUT AID">AGRICULTURAL AID</option>
+                    </select>
+                  </div>
+                  <div style="display: flex; gap: 0.5rem;">
+                    <input class="swiss-input" type="number" id="mint-alloc-amount" placeholder="Amount (e.g. 5000)" style="padding: 0.4rem; font-size: 0.75rem;" value="5000">
+                    <button class="swiss-btn" style="padding: 0.4rem 1rem; font-size: 0.7rem;" onclick="executeAdminMint()">MINT &amp; ISSUE</button>
+                  </div>
+                </div>
+
+                <div style="border: 1px solid var(--swiss-black); padding: 1rem; background-color: var(--swiss-white); margin-bottom: 1.5rem;">
+                  <span class="swiss-label-small" style="font-size: 0.65rem; display: block; margin-bottom: 0.5rem; color: var(--swiss-black);">GLOBAL MCC RULES POLICY EDITOR</span>
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;" id="mcc-rules-rows"></div>
+                </div>
+              </div>
+
+              <div>
+                <span class="swiss-label-small" style="display:block; font-size:0.65rem; margin-bottom: 0.3rem;">IMMUTABLE SYSTEM AUDIT TRAIL</span>
+                <div style="max-height: 140px; overflow-y: auto; border: 1px solid var(--swiss-black);">
+                  <table class="swiss-table" style="margin-top:0; font-size:0.7rem; line-height:1.2;">
+                    <thead>
+                      <tr>
+                        <th style="padding: 0.3rem;">TIME</th>
+                        <th style="padding: 0.3rem;">TX TYPE</th>
+                        <th style="padding: 0.3rem;">BENEFICIARY</th>
+                        <th style="padding: 0.3rem;">AMOUNT</th>
+                        <th style="padding: 0.3rem;">MERCHANT</th>
+                        <th style="padding: 0.3rem;">STATUS</th>
+                      </tr>
+                    </thead>
+                    <tbody id="gov-audit-trail-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 4: PERMISSIONED BLOCKCHAIN EXPLORER -->
+            <div class="swiss-p-2 swiss-diagonal" style="min-height: 520px; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--swiss-black); padding-bottom: 0.3rem; margin-bottom: 1rem;">
+                  <span class="swiss-label-small">PANEL 04 // PERMISSIONED BLOCKCHAIN EXPLORER</span>
+                  <span class="swiss-meta-label">TECHNICAL OBSERVER</span>
+                </div>
+
+                <div style="border: 2px solid var(--swiss-black); padding: 1rem; background-color: var(--swiss-white); margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <span class="swiss-label-small" style="font-size:0.65rem; color:var(--swiss-red); display:block; margin-bottom:0.2rem;">SMART CONTRACT STATUS</span>
+                    <div style="font-size: 0.85rem; font-weight: 700;">ACTIVE CONTRACT COUNT: <span id="contract-count">3 Programs</span></div>
+                    <div style="font-size: 0.85rem; font-weight: 700; margin-top: 0.2rem;">LEDGER TYPE: <span style="font-family:monospace;">Besu-EVM Sandbox</span></div>
+                  </div>
+                  <div style="border: 2px solid #0ca678; padding: 0.4rem 0.8rem; background-color: #e6fcf5; display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="color:#0ca678; font-weight:bold; font-size:1.1rem;">✓</span>
+                    <div>
+                      <span class="swiss-label-small" style="color:#0ca678; font-size:0.55rem; display:block; line-height:1.0;">LEDGER STATUS</span>
+                      <span style="font-size: 0.7rem; font-weight: bold; color:#0ca678;">IMMUTABLE &amp; VERIFIED</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="border: 1px solid var(--swiss-black); padding: 0.6rem; background-color: var(--swiss-white); margin-bottom: 1rem;">
+                  <span class="swiss-label-small" style="font-size: 0.65rem; display: block; margin-bottom: 0.3rem; color: var(--swiss-red);">LATEST BLOCK TRANSACTION FEE TICKER</span>
+                  <div id="block-transaction-ticker" style="font-family: monospace; font-size: 0.75rem; font-weight: bold; color: #333;">
+                    🔥 Awaiting block burn events...
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="swiss-label-small" style="display:block; font-size:0.65rem; margin-bottom: 0.3rem;">BLOCKCHAIN MINED BLOCKS TIMELINE</span>
+                <div class="block-explorer-list" id="block-explorer" style="max-height: 190px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CITIZEN VIEW CONTAINER -->
+          <div id="dashboard-citizen-container" style="display: none; padding: 3rem; justify-content: center; align-items: center; background-color: var(--swiss-muted-gray);" class="swiss-dots">
+            <!-- PANEL 2: CITIZEN RELIEF APP -->
+            <div class="phone-simulator-frame">
+              <div class="phone-screen-header">
+                <span style="font-family: monospace; font-size: 0.65rem; font-weight: 700;">9:41 AM 📶 5G</span>
+                <span style="font-family: monospace; font-size: 0.65rem;" id="citizen-app-battery">🔋 98%</span>
+              </div>
+
+              <div class="phone-screen-content swiss-p-1" id="phone-content"></div>
+
+              <div class="phone-screen-footer" style="height: 50px;">
+                <button class="phone-nav-btn active" id="phone-nav-home" onclick="showPhoneHome()"><span>WALLET</span></button>
+                <button class="phone-nav-btn" id="phone-nav-history" onclick="showPhoneHistory()"><span>HISTORY</span></button>
+                <button class="phone-nav-btn" id="phone-nav-info" onclick="showPhoneInfo()"><span>SECURITY</span></button>
+              </div>
+
+              <div class="qr-scanner-overlay" id="phone-scanner" style="display: none;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="swiss-label-small" style="color: var(--swiss-red);">QR INTEROP VIEWPORT</span>
+                    <button onclick="cancelScan()" style="background: none; border: none; color: white; cursor: pointer; font-weight: 700;">[X]</button>
+                  </div>
+                  <p style="font-size: 0.65rem; margin-top: 0.2rem; opacity: 0.8;">Place UPI QR code in front of scanner</p>
+                </div>
+                <div class="qr-scanner-window" style="width: 160px; height: 160px;">
+                  <div class="qr-scanner-laser"></div>
+                </div>
+                <div style="text-align: center;">
+                  <span class="swiss-meta-label" id="scanner-merchant-name" style="color: white; font-weight: bold; font-size:0.75rem;">PARSING...</span>
+                  <div id="scanner-merchant-mcc" style="font-size: 0.65rem; opacity: 0.7; margin-top: 0.1rem;">MCC: ---</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MERCHANT VIEW CONTAINER -->
+          <div id="dashboard-merchant-container" style="display: none;" class="swiss-grid swiss-grid-2">
+            <!-- PANEL 3: MERCHANT TERMINAL & BANK LEDGER -->
+            <div class="swiss-p-2 border-r-swiss" style="min-height: 520px; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--swiss-black); padding-bottom: 0.3rem; margin-bottom: 1rem;">
+                  <span class="swiss-label-small">PANEL 03 // MERCHANT PORTAL</span>
+                  <span class="swiss-meta-label">SETTLEMENT INTEROP</span>
+                </div>
+
+                <div id="merchant-own-store-card" style="border: 2px solid var(--swiss-red); padding: 1.5rem; background-color: var(--swiss-white); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                  <div>
+                    <span class="swiss-badge bg-swiss-red" id="merchant-own-badge">GROCERY // MCC 5411</span>
+                    <h2 class="swiss-header-large" id="merchant-own-name" style="margin-top: 0.5rem; font-size: 1.8rem; line-height: 1.0;">BALAJI KIRANA STORE</h2>
+                    <span class="swiss-meta-label" id="merchant-own-vpa" style="display: block; margin-top: 0.4rem; font-family: monospace; font-size: 0.8rem;">UPI: balaji.grocery@sbi</span>
+                  </div>
+                  <button class="swiss-btn swiss-btn-red" onclick="showOwnMerchantQr()">
+                    SHOW MY QR CODE
+                  </button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                  <div style="border: 2px solid var(--swiss-black); padding: 1rem; background-color: var(--swiss-muted-gray);">
+                    <span class="swiss-meta-label" style="font-size: 0.65rem;">COMMERCIAL BANK ACCOUNT BALANCE</span>
+                    <div style="font-size: 2.2rem; font-weight: 900; color: var(--swiss-black);" id="merchant-own-bank-balance">₹10,000</div>
+                    <span class="swiss-meta-label" id="merchant-own-bank-details" style="font-size: 0.6rem; display: block; margin-top: 0.3rem;">State Bank of India (Acc: SBI-9021-002)</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div>
+                <span class="swiss-label-small" style="display:block; font-size:0.65rem; margin-bottom: 0.3rem;">NPCI REAL-TIME SETTLEMENT LOGS</span>
+                <div style="max-height: 140px; overflow-y: auto; border: 1px solid var(--swiss-black);">
+                  <table class="swiss-table" style="margin-top:0; font-size:0.7rem; line-height:1.2;">
+                    <thead>
+                      <tr>
+                        <th style="padding: 0.3rem;">TIMESTAMP</th>
+                        <th style="padding: 0.3rem;">AMOUNT</th>
+                        <th style="padding: 0.3rem;">CITIZEN</th>
+                        <th style="padding: 0.3rem;">NPCI TX REFERENCE ID</th>
+                      </tr>
+                    </thead>
+                    <tbody id="settlements-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- COMPLIANCE LOGS PANEL -->
+            <div class="swiss-p-2 swiss-dots" style="min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; background-color: var(--swiss-muted-gray);">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--swiss-black); padding-bottom: 0.3rem; margin-bottom: 1rem;">
+                  <span class="swiss-label-small">COMPLIANCE API BRIDGE LOGS</span>
+                  <button onclick="clearLogs()" style="background: none; border: none; font-family: monospace; font-size: 0.7rem; text-decoration: underline; cursor: pointer;">CLEAR BRIDGE</button>
+                </div>
+                <p style="font-size: 0.75rem; color: #555; margin-bottom: 1rem;">
+                  Handshake logs trace the live interaction between the on-chain Solidity token burns and the Web2 NPCI clearing systems.
+                </p>
+                <div class="console-log-box" id="console-logs" style="height: 380px;"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VIEW 04: ROADMAP & ECONOMICS -->
+      <div id="view-roadmap" class="dashboard-view">
+        <header class="border-b-swiss swiss-p-3 swiss-grid-pattern">
+          <span class="swiss-label-small text-swiss-red">04 // OPERATIONAL SCALE</span>
+          <h1 class="swiss-title-giant">ROADMAP &amp; ECONOMICS</h1>
+        </header>
+
+        <div class="swiss-grid swiss-grid-2 border-b-swiss">
+          <div class="swiss-p-2 border-r-swiss">
+            <h3 class="swiss-header-medium" style="margin-bottom: 1.5rem;">PROJECT SCALE ROADMAP</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <div style="border-bottom: 1px solid #000; padding-bottom: 0.8rem;">
+                <span class="swiss-label-small text-swiss-red">PHASE 1 // IMMEDIATE PILOT</span>
+                <p style="font-size: 0.85rem; margin-top: 0.3rem;">
+                  Deploy in calamity zones (Wayanad, Idukki). Track agriculture seed subsidies and emergency food vouchers across 10,000 citizens.
+                </p>
+              </div>
+              <div style="border-bottom: 1px solid #000; padding-bottom: 0.8rem;">
+                <span class="swiss-label-small">PHASE 2 // HORIZONTAL SCALING</span>
+                <p style="font-size: 0.85rem; margin-top: 0.3rem;">
+                  Expand infrastructure to targeted educational scholarships, corporate CSR pipelines, and national public distribution systems (PDS).
+                </p>
+              </div>
+              <div>
+                <span class="swiss-label-small">COMMERCIAL PRICING MODEL</span>
+                <p style="font-size: 0.85rem; margin-top: 0.3rem;">
+                  Operates under a B2G (Business-to-Government) SaaS license dashboard model. States pay low transaction fees scaled directly by active network volumes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiss-p-2 swiss-dots" style="background-color: var(--swiss-muted-gray);">
+            <h3 class="swiss-header-medium" style="margin-bottom: 1.5rem;">ECONOMIC TRANSACTION CALCULATOR</h3>
+            <p class="ragged-right" style="font-size: 0.85rem; margin-bottom: 1.5rem;">
+              Adjust the daily network volume slider to see how transactional fees decrease at high throughput scales.
+            </p>
+
+            <div class="swiss-slider-container">
+              <label class="swiss-label-small" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>NETWORK DAILY TRANSACTIONS:</span>
+                <span id="calc-volume-label" class="text-swiss-red" style="font-weight: bold; font-family: monospace;">100,000 TX</span>
+              </label>
+              <input type="range" class="swiss-range" id="calc-volume" min="1000" max="1000000" step="5000" value="100000" oninput="updateEconomicCalculator()">
+            </div>
+
+            <div style="border: var(--swiss-border-width) solid var(--swiss-black); background-color: var(--swiss-white); padding: 1rem;">
+              <span class="swiss-label-small text-swiss-red" style="font-size: 0.65rem;">ESTIMATED COST PER TRANSACTION</span>
+              <div class="swiss-title-giant" id="calc-total-cost" style="margin: 0.8rem 0; font-size: 4rem; line-height: 0.9;">₹1.00</div>
+              
+              <div class="detail-item" style="padding: 0.3rem 0;">
+                <span class="swiss-meta-label">Ledger Validator Write Fee</span>
+                <span id="calc-node-cost" style="font-weight: 700;">₹0.20</span>
+              </div>
+              <div class="detail-item" style="padding: 0.3rem 0; border-bottom: none;">
+                <span class="swiss-meta-label">NPCI Interoperability Bridge Fee</span>
+                <span id="calc-api-cost" style="font-weight: 700;">₹0.80</span>
+              </div>
+            </div>
+            
+            <p style="font-size: 0.75rem; margin-top: 1rem; color: #666;">
+              Volume of <span id="calc-summary-vol" style="font-weight: bold; color: black;">100,000</span> transactions reduces processing expenses by 75% compared to paper or physical card systems.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 05: PRODUCTION INTEGRATION -->
+      <div id="view-production" class="dashboard-view">
+        <header class="border-b-swiss swiss-p-3 swiss-grid-pattern">
+          <span class="swiss-label-small text-swiss-red">05 // ENTERPRISE BRIDGE</span>
+          <h1 class="swiss-title-giant">PRODUCTION INTEGRATION</h1>
+        </header>
+
+        <div class="swiss-grid swiss-grid-2 border-b-swiss">
+          <!-- Left: Regulatory and Licensing details -->
+          <div class="swiss-p-2 border-r-swiss" style="min-height: 520px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 class="swiss-header-medium" style="margin-bottom: 1.5rem;">REGULATORY MEMBERSHIPS</h3>
+              <p class="ragged-right" style="font-size: 0.85rem; margin-bottom: 1.5rem; color:#444;">
+                To migrate from this sandbox prototype to a production environment, approved memberships and data security clearances are required:
+              </p>
+
+              <!-- Requirements Table -->
+              <table class="swiss-table" style="font-size:0.75rem; margin-bottom:1.5rem;">
+                <thead>
+                  <tr>
+                    <th>REQUIREMENT</th>
+                    <th>HOW TO ACQUIRE / TARGETS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>NPCI TPAP License</strong></td>
+                    <td>Apply through NPCI (requires bank sponsorship, minimum net worth ~₹25-50 crore).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>UPI Sandbox Access</strong></td>
+                    <td>Acquire credentials via NPCI developer portal.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>NIC Blockchain Node</strong></td>
+                    <td>Partner with NIC/MeitY for NBF Vishvasya API credentials.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Data Localization</strong></td>
+                    <td>Host logs and transactions in India (NIC servers / local cloud). Retention for 7+ years.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Hyperledger Fabric SDK code preview -->
+            <div>
+              <span class="swiss-label-small text-swiss-red">HYPERLEDGER FABRIC GATEWAY CLIENT (NODE.JS SDK STUB)</span>
+              <div style="background-color:var(--swiss-black); color:#00ff66; padding:0.8rem; font-family:monospace; font-size:0.7rem; border:2px solid black; overflow-x:auto; margin-top:0.3rem;">
+                const { Gateway } = require('@hyperledger/fabric-gateway');<br>
+                const gateway = new Gateway();<br>
+                const network = await gateway.getNetwork('channelName');<br>
+                const contract = network.getContract('tokenContract');<br>
+                await contract.submitTransaction('burnTokens', citizenId, amount, merchantId);
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live HMAC Signature Generator & Webhook Tester -->
+          <div class="swiss-p-2 swiss-dots" style="background-color: var(--swiss-muted-gray); min-height: 520px; display:flex; flex-direction:column; gap:1.5rem;">
+            
+            <!-- Live HMAC Signature Generator -->
+            <div style="border: 2px solid var(--swiss-black); padding: 1.2rem; background-color: var(--swiss-white);">
+              <span class="swiss-label-small text-swiss-red">LIVE HMAC-SHA256 SIGNATURE GENERATOR</span>
+              <p style="font-size:0.75rem; color:#555; margin-bottom:1rem; margin-top:0.2rem;">
+                Generate valid NPCI API headers signature hashes by inputting a transaction payload envelope.
+              </p>
+
+              <div style="display:flex; flex-direction:column; gap:0.8rem;">
+                <div>
+                  <label class="swiss-label-small" style="font-size:0.6rem; display:block; margin-bottom:0.2rem;">HMAC SECRET KEY</label>
+                  <input class="swiss-input" type="text" id="hmac-gen-secret" value="sb_hmac_secret_key_88921a998ceee1893c0048abcdfefec88" style="padding:0.4rem; font-size:0.8rem;">
+                </div>
+                <div>
+                  <label class="swiss-label-small" style="font-size:0.6rem; display:block; margin-bottom:0.2rem;">PAYMENT PAYLOAD (JSON STRING)</label>
+                  <textarea class="swiss-input" id="hmac-gen-payload" style="height:60px; font-family:monospace; font-size:0.75rem; padding:0.4rem; resize:none;">{"fromAccount":"govt_escrow@bank","toVpa":"balaji.grocery@sbi","amount":1200.00,"transactionRef":"unique_tx_id"}</textarea>
+                </div>
+                <button class="swiss-btn" onclick="generateHmacSignature()">CALCULATE SIGNATURE HASH</button>
+                
+                <div style="border-top:1px solid #ccc; padding-top:0.8rem; margin-top:0.2rem;">
+                  <span class="swiss-label-small" style="font-size:0.6rem; display:block; color:var(--swiss-red);">GENERATED SIGNATURE (X-SIGNATURE HEADER):</span>
+                  <div id="hmac-gen-result" style="font-family:monospace; font-size:0.75rem; font-weight:bold; color:black; word-break:break-all; background:#f2f2f2; padding:0.4rem; border:1px solid #000; margin-top:0.2rem;">
+                    Awaiting calculation...
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Webhook Trigger Simulator -->
+            <div style="border: 2px solid var(--swiss-black); padding: 1.2rem; background-color: var(--swiss-white);">
+              <span class="swiss-label-small">SIMULATE NPCI WEBHOOK CALLBACK</span>
+              <p style="font-size:0.75rem; color:#555; margin-bottom:1rem; margin-top:0.2rem;">
+                Trigger a mock HTTP POST notification request callback to `POST /webhook/notification` on the backend, signing the request with a calculated signature to test active compliance bridge verification.
+              </p>
+              <div style="display:flex; flex-direction:column; gap:0.8rem;">
+                <div class="swiss-grid-2" style="display:grid; gap:0.5rem;">
+                  <div>
+                    <label class="swiss-label-small" style="font-size:0.6rem; display:block; margin-bottom:0.2rem;">SETTLEMENT AMOUNT (₹)</label>
+                    <input class="swiss-input" type="number" id="webhook-test-amount" value="500" style="padding:0.4rem; font-size:0.8rem;">
+                  </div>
+                  <div>
+                    <label class="swiss-label-small" style="font-size:0.6rem; display:block; margin-bottom:0.2rem;">BENEFICIARY</label>
+                    <input class="swiss-input" type="text" id="webhook-test-citizen" value="RAMESH KUMAR" style="padding:0.4rem; font-size:0.8rem;">
+                  </div>
+                </div>
+                <button class="swiss-btn swiss-btn-outline" onclick="triggerWebhookCallbackTest()">TRIGGER WEBHOOK NOTIFICATION</button>
+                <div id="webhook-test-result" style="font-size:0.75rem; font-weight:bold; color:#0ca678; margin-top: 0.3rem;"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- QR CODE MODAL POPUP (Merchant QR Simulator Modal) -->
+  <div id="qr-modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="border: var(--swiss-border-width) solid var(--swiss-black); background-color: var(--swiss-white); padding: 2rem; width: 90%; max-width: 420px; position: relative;">
+      <button onclick="closeQrModal()" style="position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 1.5rem; font-weight: bold; cursor: pointer;">[X]</button>
+      <span class="swiss-label-small text-swiss-red" style="display: block; margin-bottom: 0.5rem;" id="qr-modal-merchant-category">MERCHANT CATEGORY</span>
+      <h3 class="swiss-header-medium" id="qr-modal-merchant-name" style="margin-bottom: 1.5rem;">MERCHANT QR CODE</h3>
+      
+      <!-- Styled Vector-like Mock QR Grid -->
+      <div style="width: 200px; height: 200px; border: 2px solid var(--swiss-black); margin: 0 auto 1.5rem auto; padding: 10px; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); gap: 1px; background-color: white;" id="qr-grid-cells"></div>
+
+      <div style="font-family: monospace; font-size: 0.7rem; border: 1px solid var(--swiss-black); padding: 0.5rem; background-color: var(--swiss-muted-gray); word-break: break-all; margin-bottom: 1.5rem;" id="qr-modal-raw-uri">
+        upi://pay?pa=...
+      </div>
+
+      <button class="swiss-btn swiss-btn-red" style="width: 100%;" id="btn-autoload-qr" onclick="autoloadQrIntoScanner()">
+        AUTOLOAD QR INTO SCANNER VIEW
+      </button>
+    </div>
+  </div>
+
+  <!-- ROLE SELECTOR GATEWAY MODAL - must be OUTSIDE all display:none parents -->
+  <div id="role-login-gateway" class="swiss-p-3" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center;">
+    <div style="border: var(--swiss-border-width) solid var(--swiss-black); background-color: var(--swiss-white); padding: 3rem; max-width: 900px; width: 90%; position: relative;">
+      <button onclick="closeLoginGateway()" style="position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 1.5rem; font-weight: bold; cursor: pointer; color: var(--swiss-black);">[X]</button>
+      <span class="swiss-label-small text-swiss-red" style="display: block; margin-bottom: 0.5rem; text-align: center;">ACCESS CONTROL PORTAL</span>
+      <h1 class="swiss-header-large" style="margin-bottom: 2.5rem; font-size: 2.8rem; line-height: 0.9; text-align: center; letter-spacing: -0.04em;">SELECT SYSTEM ROLE</h1>
+      
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+        <!-- Gov Login -->
+        <div style="border: 2px solid var(--swiss-black); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; background-color: var(--swiss-white); cursor: default;">
+          <div>
+            <span class="swiss-badge bg-swiss-red" style="font-size: 0.6rem; margin-bottom: 0.8rem; display:inline-block;">GOV ADMIN</span>
+            <h3 class="swiss-header-medium" style="margin-bottom: 0.8rem; line-height: 1.1;">GOVERNMENT<br>PORTAL</h3>
+            <p style="font-size: 0.75rem; color: #555; line-height: 1.4;">Mint relief tokens, define MCC whitelists on-chain, and review immutable audit trails.</p>
+          </div>
+          <button class="swiss-btn swiss-btn-red" style="width: 100%; margin-top: 1.5rem; font-size: 0.7rem;" onclick="loginAsRole('gov')">LOGIN AS GOVERNOR →</button>
+        </div>
+
+        <!-- Citizen Login -->
+        <div style="border: 2px solid var(--swiss-black); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; background-color: var(--swiss-white); cursor: default;">
+          <div>
+            <span class="swiss-badge" style="font-size: 0.6rem; margin-bottom: 0.8rem; display:inline-block;">BENEFICIARY</span>
+            <h3 class="swiss-header-medium" style="margin-bottom: 0.8rem; line-height: 1.1;">CITIZEN<br>RELIEF APP</h3>
+            <p style="font-size: 0.75rem; color: #555; line-height: 1.4; margin-bottom: 0.8rem;">Access programmable relief wallets, scan whitelisted merchant QR codes, and pay.</p>
+            <label class="swiss-label-small" style="font-size: 0.55rem; display: block; margin-bottom: 0.3rem;">SELECT PROFILE:</label>
+            <select class="swiss-select" id="login-citizen-select" style="padding: 0.3rem 0.5rem; font-size: 0.75rem; height: 32px; width: 100%;" onchange="setCitizen(Number(this.value))">
+              <option value="1">RAMESH KUMAR (CIT-9034)</option>
+              <option value="2">SUNITA DEVI (CIT-7721)</option>
+            </select>
+          </div>
+          <button class="swiss-btn" style="width: 100%; margin-top: 1.5rem; font-size: 0.7rem;" onclick="loginAsRole('citizen')">ACCESS WALLET →</button>
+        </div>
+
+        <!-- Merchant Login -->
+        <div style="border: 2px solid var(--swiss-black); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; background-color: var(--swiss-white); cursor: default;">
+          <div>
+            <span class="swiss-badge" style="font-size: 0.6rem; margin-bottom: 0.8rem; display:inline-block;">RETAILER</span>
+            <h3 class="swiss-header-medium" style="margin-bottom: 0.8rem; line-height: 1.1;">MERCHANT<br>TERMINAL</h3>
+            <p style="font-size: 0.75rem; color: #555; line-height: 1.4; margin-bottom: 0.8rem;">Show retail QR codes, check commercial bank ledgers, and monitor settlements.</p>
+            <label class="swiss-label-small" style="font-size: 0.55rem; display: block; margin-bottom: 0.3rem;">SELECT STORE:</label>
+            <select class="swiss-select" id="login-merchant-select" style="padding: 0.3rem 0.5rem; font-size: 0.75rem; height: 32px; width: 100%;">
+              <option value="balaji.grocery@sbi">Balaji Kirana Store (Grocery)</option>
+              <option value="arogya.meds@hdfc">Arogya Pharmacy (Medical)</option>
+              <option value="sharma.electronics@icici">Sharma Electronics (Consumer)</option>
+              <option value="liquor.palace@pnb">Local Liquor Palace (Restricted)</option>
+            </select>
+          </div>
+          <button class="swiss-btn" style="width: 100%; margin-top: 1.5rem; font-size: 0.7rem;" onclick="loginAsRole('merchant')">OPEN TERMINAL →</button>
+        </div>
+      </div>
+
+      <p style="font-size: 0.7rem; color: #888; text-align: center; margin: 0;">Secure sandbox synced with EVM on-chain state and off-chain SQLite databases.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

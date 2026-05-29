@@ -1,0 +1,9 @@
+{
+  "apiEnvironment": "SANDBOX",
+  "gatewayUrl": "https://sandbox.upi.npci.org.in/v3/",
+  "jwtSecretKey": "sb_jwt_secret_908321a998cefdec8821a9009aa22384ba219",
+  "hmacSecretKey": "sb_hmac_secret_key_88921a998ceee1893c0048abcdfefec88",
+  "merchantId": "GOVT_RELIEF_SANDBOX_01",
+  "escrowVpa": "govt_escrow@rbi",
+  "webhookVerificationToken": "verify_token_sb_1002"
+}
